@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nosso Date ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .caixa {
+      background: white;
+      width: 85%;
+      max-width: 400px;
+      padding: 25px;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1, h2 {
+      color: #ff3366;
+    }
+
+    button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 14px;
+      border: none;
+      border-radius: 15px;
+      background: #ff4d79;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #e60046;
+    }
+
+    .final {
+      font-size: 18px;
+      color: #333;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="caixa" id="app">
+    <h1>Oi ❤️</h1>
+    <h2>Topa escolher nosso date?</h2>
+    <button onclick="comecar()">Sim 😏</button>
+  </div>
+
+  <script>
+    let etapa = 0;
+    let respostas = [];
+
+    const perguntas = [
+      {
+        texto: "Escolhe o dia:",
+        opcoes: ["Sexta-feira", "Sábado", "Domingo"]
+      },
+      {
+        texto: "Escolhe o horário:",
+        opcoes: ["18:00", "20:00", "22:00"]
+      },
+      {
+        texto: "O que vamos comer?",
+        opcoes: ["Pizza 🍕", "Hambúrguer 🍔", "Açaí 🍧", "Sushi 🍣"]
+      },
+      {
+        texto: "Qual vai ser a vibe?",
+        opcoes: ["Cinema 🎬", "Lanchonete 🍔", "Praça 🌙", "Rolê aleatório 😏"]
+      }
+    ];
+
+    function comecar() {
+      mostrarPergunta();
+    }
+
+    function escolher(opcao) {
+      respostas.push(opcao);
+      etapa++;
+
+      if (etapa < perguntas.length) {
+        mostrarPergunta();
+      } else {
+        finalizar();
+      }
+    }
+
+    function mostrarPergunta() {
+      const pergunta = perguntas[etapa];
+
+      document.getElementById("app").innerHTML = `
+        <h2>${pergunta.texto}</h2>
+        ${pergunta.opcoes.map(opcao => 
+          `<button onclick="escolher('${opcao}')">${opcao}</button>`
+        ).join("")}
+      `;
+    }
+
+    function finalizar() {
+      const mensagem = `Oi, minhas escolhas pro date foram:%0A%0ADia: ${respostas[0]}%0AHorário: ${respostas[1]}%0AComida: ${respostas[2]}%0AVibe: ${respostas[3]}`;
+
+      document.getElementById("app").innerHTML = `
+        <h1>Prontinho ❤️</h1>
+        <p class="final">
+          Agora me manda suas escolhas no WhatsApp 😏
+        </p>
+        <a href="https://wa.me/5599999999999?text=${mensagem}">
+          <button>Enviar no WhatsApp</button>
+        </a>
+      `;
+    }
+  </script>
+
+</body>
+</html>
